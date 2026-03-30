@@ -1,0 +1,19 @@
+{
+  "name": "WordShala — SSC CGL Vocab",
+  "short_name": "WordShala",
+  "description": "SSC CGL Vocabulary App — Quiz, Flashcards, Revision",
+  "start_url": "/wordshala/index.html",
+  "scope": "/wordshala/",
+  "display": "standalone",
+  "background_color": "#06080f",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

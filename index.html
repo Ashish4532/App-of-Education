@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordShala — SSC CGL Vocab</title>
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WordShala">
+<meta name="theme-color" content="#3b82f6">
+<link rel="apple-touch-icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06080f;
+  --surface: #0d1120;
+  --card: #111827;
+  --border: #1e2d45;
+  --border2: #253450;
+  --accent: #3b82f6;
+  --accent2: #06b6d4;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --text: #f1f5f9;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+  --glow: rgba(59,130,246,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content:'';
+  position:fixed;
+  top:0; left:0; right:0; bottom:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 10%, rgba(59,130,246,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 80%, rgba(6,182,212,0.05) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* NAV */
+.nav {
+  position: sticky; top:0; z-index:100;
+  background: rgba(6,8,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--gold); -webkit-text-fill-color: var(--gold); }
+.nav-streak {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(245,158,11,0.1);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* BOTTOM TAB BAR */
+.tab-bar {
+  position: fixed; bottom:0; left:0; right:0; z-index:100;
+  background: rgba(6,8,15,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 8px 0 12px;
+}
+.tab-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: all 0.2s;
+}
+.tab-icon {
+  font-size: 20px;
+  transition: transform 0.2s;
+}
+.tab-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.tab-item.active .tab-label { color: var(--accent); }
+.tab-item.active .tab-icon { transform: translateY(-2px); }
+
+/* SCREENS */
+.screen { display:none; padding: 16px 16px 90px; position:relative; z-index:1; animation: fadeUp 0.3s ease; }
+.screen.active { display:block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+/* HOME SCREEN */
+.greeting {
+  margin-bottom: 20px;
+}
+.greeting-sub {
+  font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px;
+}
+.greeting-main {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px; font-weight: 800;
+  line-height: 1.2;
+}
+.greeting-main span { color: var(--accent); }
+
+/* STATS ROW */
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px; font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-num.blue { color: var(--accent); }
+.stat-num.gold { color: var(--gold); }
+.stat-num.green { color: var(--green); }
+.stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+/* WOTD */
+.wotd-card {
+  background: linear-gradient(135deg, #0d1929, #0a1628);
+  border: 1px solid var(--border2);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.wotd-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+.wotd-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--accent2); font-weight: 600; margin-bottom: 12px;
+}
+.wotd-badge::before { content:'⭐'; font-size:12px; }
+.wotd-word {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px; font-weight: 800;
+  letter-spacing: -1px; line-height:1;
+  margin-bottom: 6px;
+}
+.wotd-phonetic { font-size:13px; color: var(--muted); margin-bottom: 14px; font-style: italic; }
+.wotd-meaning {
+  font-size: 15px; line-height: 1.6; color: var(--muted2);
+  margin-bottom: 12px;
+}
+.wotd-example {
+  background: rgba(59,130,246,0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  font-size: 13px; color: var(--muted2); font-style: italic;
+  margin-bottom: 14px;
+}
+.wotd-trick {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: rgba(245,158,11,0.08);
+  border: 1px solid rgba(245,158,11,0.15);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px; color: #fbbf24;
+}
+
+/* SECTION HEADER */
+.section-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700;
+}
+.section-link { font-size: 13px; color: var(--accent); cursor: pointer; }
+
+/* MODE CARDS */
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.mode-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.mode-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.mode-card::after {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(59,130,246,0.05), transparent);
+  opacity:0; transition: opacity 0.2s;
+}
+.mode-card:hover::after { opacity:1; }
+.mode-emoji { font-size: 28px; margin-bottom: 8px; display:block; }
+.mode-name { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; margin-bottom:4px; }
+.mode-desc { font-size: 12px; color: var(--muted); line-height:1.4; }
+
+/* LEVEL BAR */
+.level-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.level-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.level-name { font-family:'Syne',sans-serif; font-weight:700; font-size:15px; }
+.level-xp { font-size:13px; color:var(--muted); }
+.level-bar { height:6px; background:var(--border); border-radius:3px; overflow:hidden; }
+.level-fill { height:100%; background: linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:3px; transition: width 0.6s ease; }
+
+/* FLASHCARD SCREEN */
+.fc-progress {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:16px; font-size:13px; color:var(--muted);
+}
+.fc-progress-bar { flex:1; height:4px; background:var(--border); border-radius:2px; margin:0 12px; overflow:hidden; }
+.fc-progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:2px; transition:width 0.3s; }
+
+.flashcard-wrap {
+  perspective: 1200px;
+  height: 280px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.flashcard {
+  width:100%; height:100%;
+  position:relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position:absolute; inset:0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding: 28px;
+  text-align:center;
+}
+.fc-front {
+  background: linear-gradient(135deg, #0d1929, #111827);
+  border: 1px solid var(--border2);
+}
+.fc-back {
+  background: linear-gradient(135deg, #0a1f14, #0d1a12);
+  border: 1px solid rgba(16,185,129,0.3);
+  transform: rotateY(180deg);
+}
+.fc-hint { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--muted); margin-bottom:16px; }
+.fc-word {
+  font-family:'Syne',sans-serif;
+  font-size: clamp(32px,7vw,48px);
+  font-weight:800; letter-spacing:-1px; line-height:1;
+  margin-bottom:12px;
+}
+.fc-category {
+  font-size:11px; padding:4px 10px; border-radius:20px;
+  background: rgba(59,130,246,0.15); color:var(--accent);
+  text-transform:uppercase; letter-spacing:1px;
+}
+.fc-meaning { font-size:18px; font-weight:600; color:var(--green); margin-bottom:10px; }
+.fc-trick-back {
+  font-size:13px; color:var(--muted2); line-height:1.5;
+  background: rgba(16,185,129,0.08);
+  border-radius:10px; padding:10px 14px; margin-top:10px;
+  width:100%;
+}
+
+.fc-actions {
+  display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-bottom:16px;
+}
+.fc-btn {
+  border:none; border-radius:12px; padding:13px 10px;
+  font-family:'Instrument Sans',sans-serif;
+  font-size:13px; font-weight:600; cursor:pointer;
+  transition:all 0.15s;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.fc-btn:hover { transform:translateY(-2px); }
+.fc-btn-skip { background:rgba(100,116,139,0.15); color:var(--muted2); border:1px solid var(--border); }
+.fc-btn-hard { background:rgba(239,68,68,0.12); color:#fca5a5; border:1px solid rgba(239,68,68,0.2); }
+.fc-btn-easy { background:rgba(16,185,129,0.12); color:#6ee7b7; border:1px solid rgba(16,185,129,0.2); }
+.fc-btn .fc-btn-icon { font-size:18px; }
+
+/* QUIZ SCREEN */
+.quiz-header {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:8px;
+}
+.quiz-q-num { font-size:13px; color:var(--muted); }
+.quiz-score-badge {
+  font-size:13px; font-weight:600; padding:4px 10px;
+  background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.2);
+  border-radius:20px; color:var(--accent);
+}
+.quiz-prog-bar { height:4px; background:var(--border); border-radius:2px; margin-bottom:20px; overflow:hidden; }
+.quiz-prog-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:2px; transition:width 0.3s; }
+
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 16px;
+  position:relative; overflow:hidden;
+}
+.quiz-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+.quiz-q-label { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--muted); margin-bottom:10px; }
+.quiz-word {
+  font-family:'Syne',sans-serif;
+  font-size: clamp(32px,7vw,46px);
+  font-weight:800; letter-spacing:-1px;
+  line-height:1; margin-bottom:6px;
+}
+.quiz-q-text { font-size:14px; color:var(--muted2); }
+
+.options-list { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+.opt-btn {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; padding:14px 16px;
+  display:flex; align-items:center; gap:12px;
+  cursor:pointer; transition:all 0.15s;
+  text-align:left; width:100%;
+  font-family:'Instrument Sans',sans-serif;
+}
+.opt-btn:hover:not(:disabled) { border-color:var(--accent); background:rgba(59,130,246,0.06); transform:translateX(3px); }
+.opt-btn:disabled { cursor:default; }
+.opt-letter {
+  width:30px; height:30px; border-radius:8px;
+  background:rgba(59,130,246,0.1); color:var(--accent);
+  font-family:'Syne',sans-serif; font-size:15px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; transition:all 0.15s;
+}
+.opt-text { font-size:14px; color:var(--text); line-height:1.4; }
+.opt-btn.correct { border-color:var(--green); background:rgba(16,185,129,0.08); }
+.opt-btn.correct .opt-letter { background:rgba(16,185,129,0.2); color:var(--green); }
+.opt-btn.wrong { border-color:var(--red); background:rgba(239,68,68,0.08); }
+.opt-btn.wrong .opt-letter { background:rgba(239,68,68,0.2); color:var(--red); }
+.opt-btn.reveal { border-color:rgba(16,185,129,0.4); opacity:0.7; }
+.opt-btn.reveal .opt-letter { background:rgba(16,185,129,0.15); color:var(--green); }
+
+.quiz-feedback {
+  border-radius:14px; padding:14px 16px;
+  display:none; animation:slideUp 0.2s ease; margin-bottom:14px;
+}
+.quiz-feedback.show { display:block; }
+.quiz-feedback.correct-fb { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); }
+.quiz-feedback.wrong-fb { background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.2); }
+.qf-title { font-weight:700; font-size:15px; margin-bottom:4px; }
+.correct-fb .qf-title { color:var(--green); }
+.wrong-fb .qf-title { color:var(--red); }
+.qf-body { font-size:14px; color:var(--muted2); margin-bottom:6px; }
+.qf-trick { font-size:13px; color:#fbbf24; }
+
+.next-q-btn {
+  width:100%; background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none; border-radius:14px; padding:15px;
+  color:#fff; font-family:'Syne',sans-serif;
+  font-size:18px; font-weight:700; letter-spacing:0.5px;
+  cursor:pointer; transition:all 0.15s; display:none;
+}
+.next-q-btn.show { display:block; }
+.next-q-btn:hover { opacity:0.9; transform:translateY(-2px); }
+
+/* RESULT */
+.result-wrap { text-align:center; padding:20px 0; animation:fadeUp 0.4s ease; }
+.result-ring {
+  width:140px; height:140px; border-radius:50%;
+  border: 6px solid var(--border);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  margin:0 auto 20px;
+  position:relative;
+}
+.result-ring::before {
+  content:'';
+  position:absolute; inset:-6px;
+  border-radius:50%;
+  background: conic-gradient(var(--accent) calc(var(--pct)*1%), var(--border) 0);
+  z-index:-1;
+}
+.result-big { font-family:'Syne',sans-serif; font-size:44px; font-weight:800; }
+.result-of { font-size:14px; color:var(--muted); }
+.result-msg { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; margin-bottom:8px; }
+.result-sub { font-size:14px; color:var(--muted2); line-height:1.6; margin-bottom:24px; }
+.result-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:24px; }
+.result-stat {
+  background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px;
+}
+.rs-num { font-family:'Syne',sans-serif; font-size:32px; font-weight:800; }
+.rs-num.green { color:var(--green); }
+.rs-num.red { color:var(--red); }
+.rs-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+.result-btns { display:flex; gap:10px; }
+.btn-primary {
+  flex:1; background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none; border-radius:12px; padding:14px;
+  color:#fff; font-family:'Syne',sans-serif; font-size:17px; font-weight:700;
+  cursor:pointer; transition:all 0.15s;
+}
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); }
+.btn-secondary {
+  flex:1; background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:14px;
+  color:var(--text); font-family:'Syne',sans-serif; font-size:17px; font-weight:700;
+  cursor:pointer; transition:all 0.15s;
+}
+.btn-secondary:hover { border-color:var(--accent); transform:translateY(-2px); }
+
+/* REVISION SCREEN */
+.revision-header { margin-bottom:16px; }
+.revision-title { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; margin-bottom:4px; }
+.revision-sub { font-size:13px; color:var(--muted); }
+.revision-empty {
+  text-align:center; padding:48px 20px;
+  font-size:15px; color:var(--muted); line-height:1.6;
+}
+.revision-empty .big-emoji { font-size:48px; margin-bottom:12px; display:block; }
+.rev-word-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; padding:16px; margin-bottom:10px;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  gap:12px;
+}
+.rev-word { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; margin-bottom:4px; }
+.rev-meaning { font-size:13px; color:var(--muted2); line-height:1.4; }
+.rev-trick-small { font-size:12px; color:#fbbf24; margin-top:6px; }
+.rev-clear-btn {
+  background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2);
+  border-radius:8px; padding:6px 10px;
+  color:#fca5a5; font-size:12px; cursor:pointer;
+  flex-shrink:0; font-family:'Instrument Sans',sans-serif;
+  transition:all 0.15s;
+}
+.rev-clear-btn:hover { background:rgba(239,68,68,0.2); }
+.clear-all-btn {
+  width:100%; background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:13px;
+  color:var(--red); font-family:'Syne',sans-serif; font-size:15px; font-weight:700;
+  cursor:pointer; margin-bottom:16px; transition:all 0.15s;
+}
+.clear-all-btn:hover { border-color:var(--red); }
+
+/* HISTORY */
+.history-list { display:flex; flex-direction:column; gap:10px; }
+.history-item {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:14px 16px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.hi-date { font-size:12px; color:var(--muted); margin-bottom:3px; }
+.hi-mode { font-size:14px; font-weight:600; }
+.hi-score { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--accent); }
+
+/* ANIMATIONS */
+@keyframes slideUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.6; } }
+
+/* QUIZ START SCREEN */
+.quiz-start {
+  text-align:center; padding:20px 0;
+}
+.qs-emoji { font-size:56px; margin-bottom:16px; display:block; }
+.qs-title { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; margin-bottom:8px; }
+.qs-sub { font-size:14px; color:var(--muted2); line-height:1.6; margin-bottom:28px; }
+.qs-options { display:flex; flex-direction:column; gap:10px; margin-bottom:28px; }
+.qs-opt {
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:14px 16px; display:flex; justify-content:space-between; align-items:center;
+  cursor:pointer; transition:all 0.15s;
+}
+.qs-opt:hover, .qs-opt.selected { border-color:var(--accent); background:rgba(59,130,246,0.06); }
+.qs-opt-left { display:flex; flex-direction:column; text-align:left; }
+.qs-opt-name { font-weight:600; font-size:15px; margin-bottom:2px; }
+.qs-opt-desc { font-size:12px; color:var(--muted); }
+.qs-check { width:20px; height:20px; border-radius:50%; border:2px solid var(--border); transition:all 0.15s; }
+.qs-opt.selected .qs-check { background:var(--accent); border-color:var(--accent); }
+
+.fc-start { text-align:center; padding:20px 0; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Word<span>Shala</span></div>
+  <div class="nav-streak" id="streakBadge">🔥 0 day streak</div>
+</nav>
+
+<!-- SCREENS -->
+<div class="screen active" id="screen-home">
+  <div class="greeting">
+    <div class="greeting-sub">Jai Hind 🇮🇳</div>
+    <div class="greeting-main">SSC CGL <span>Vocab</span><br>Master Bano</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num blue" id="stat-learned">0</div>
+      <div class="stat-lbl">Learned</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num gold" id="stat-streak">0</div>
+      <div class="stat-lbl">Streak</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num green" id="stat-accuracy">0%</div>
+      <div class="stat-lbl">Accuracy</div>
+    </div>
+  </div>
+
+  <div class="level-card">
+    <div class="level-top">
+      <div class="level-name" id="levelName">🌱 Beginner</div>
+      <div class="level-xp" id="levelXP">0 / 100 XP</div>
+    </div>
+    <div class="level-bar"><div class="level-fill" id="levelFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="wotd-card" id="wotdCard">
+    <div class="wotd-badge">Word of the Day</div>
+    <div class="wotd-word" id="wotdWord">Loading...</div>
+    <div class="wotd-phonetic" id="wotdPhonetic"></div>
+    <div class="wotd-meaning" id="wotdMeaning"></div>
+    <div class="wotd-example" id="wotdExample"></div>
+    <div class="wotd-trick">💡 <span id="wotdTrick"></span></div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title">Practice Modes</div>
+  </div>
+  <div class="mode-grid">
+    <div class="mode-card" onclick="goToFlashcards()">
+      <span class="mode-emoji">🃏</span>
+      <div class="mode-name">Flashcards</div>
+      <div class="mode-desc">Flip & learn at your own pace</div>
+    </div>
+    <div class="mode-card" onclick="goToQuiz()">
+      <span class="mode-emoji">⚡</span>
+      <div class="mode-name">Quiz</div>
+      <div class="mode-desc">MCQ — SSC style practice</div>
+    </div>
+    <div class="mode-card" onclick="showTab('revision')">
+      <span class="mode-emoji">📌</span>
+      <div class="mode-name">Revision</div>
+      <div class="mode-desc">Words you got wrong</div>
+    </div>
+    <div class="mode-card" onclick="showTab('progress')">
+      <span class="mode-emoji">📊</span>
+      <div class="mode-name">Progress</div>
+      <div class="mode-desc">Score history & level</div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARD SCREEN -->
+<div class="screen" id="screen-flashcard">
+  <div class="fc-start" id="fcStart">
+    <span class="qs-emoji">🃏</span>
+    <div class="qs-title">Flashcard Mode</div>
+    <div class="qs-sub">Tap card to reveal meaning.<br>Mark Easy or Hard to track progress.</div>
+    <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="startFlashcards()">Start Flashcards →</button>
+  </div>
+  <div id="fcMain" style="display:none">
+    <div class="fc-progress">
+      <span id="fcNum">1/50</span>
+      <div class="fc-progress-bar"><div class="fc-progress-fill" id="fcProgFill" style="width:0%"></div></div>
+      <span id="fcEasyCount" style="color:var(--green)">✓ 0</span>
+    </div>
+    <div class="flashcard-wrap" onclick="flipCard()">
+      <div class="flashcard" id="flashcard">
+        <div class="fc-face fc-front">
+          <div class="fc-hint">Tap to reveal meaning</div>
+          <div class="fc-word" id="fcWord">WORD</div>
+          <div class="fc-category" id="fcCat">Synonym</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-hint">Meaning</div>
+          <div class="fc-meaning" id="fcMeaning">Meaning here</div>
+          <div class="fc-trick-back" id="fcTrick">💡 Trick here</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button class="fc-btn fc-btn-skip" onclick="fcAction('skip')">
+        <span class="fc-btn-icon">⏭</span>Skip
+      </button>
+      <button class="fc-btn fc-btn-hard" onclick="fcAction('hard')">
+        <span class="fc-btn-icon">😅</span>Hard
+      </button>
+      <button class="fc-btn fc-btn-easy" onclick="fcAction('easy')">
+        <span class="fc-btn-icon">✅</span>Easy
+      </button>
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--muted)">Hard words go to Revision List automatically</div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div class="screen" id="screen-quiz">
+  <div class="quiz-start" id="quizStart">
+    <span class="qs-emoji">⚡</span>
+    <div class="qs-title">Quiz Mode</div>
+    <div class="qs-sub">SSC style MCQ. Random options every time.<br>No patterns. Pure knowledge. 😈</div>
+    <div class="qs-options">
+      <div class="qs-opt selected" id="qopt10" onclick="selectQLen(10)">
+        <div class="qs-opt-left">
+          <div class="qs-opt-name">Quick — 10 Questions</div>
+          <div class="qs-opt-desc">~5 minutes</div>
+        </div>
+        <div class="qs-check"></div>
+      </div>
+      <div class="qs-opt" id="qopt20" onclick="selectQLen(20)">
+        <div class="qs-opt-left">
+          <div class="qs-opt-name">Standard — 20 Questions</div>
+          <div class="qs-opt-desc">~10 minutes</div>
+        </div>
+        <div class="qs-check"></div>
+      </div>
+      <div class="qs-opt" id="qopt50" onclick="selectQLen(50)">
+        <div class="qs-opt-left">
+          <div class="qs-opt-name">Full Test — 50 Questions</div>
+          <div class="qs-opt-desc">~25 minutes</div>
+        </div>
+        <div class="qs-check"></div>
+      </div>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="startQuiz()">Start Quiz →</button>
+  </div>
+
+  <div id="quizMain" style="display:none">
+    <div class="quiz-header">
+      <div class="quiz-q-num" id="quizQNum">Q 1 of 10</div>
+      <div class="quiz-score-badge" id="quizScoreBadge">Score: 0</div>
+    </div>
+    <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizProgFill" style="width:0%"></div></div>
+    <div class="quiz-card">
+      <div class="quiz-q-label">What is the meaning of:</div>
+      <div class="quiz-word" id="quizWord">WORD</div>
+      <div class="quiz-q-text">Choose the correct meaning</div>
+    </div>
+    <div class="options-list" id="optsList"></div>
+    <div class="quiz-feedback" id="quizFeedback">
+      <div class="qf-title" id="qfTitle"></div>
+      <div class="qf-body" id="qfBody"></div>
+      <div class="qf-trick" id="qfTrick"></div>
+    </div>
+    <button class="next-q-btn" id="nextQBtn" onclick="nextQuizQ()">Next →</button>
+  </div>
+
+  <div id="quizResult" style="display:none">
+    <div class="result-wrap">
+      <div class="result-ring" id="resultRing">
+        <div class="result-big" id="resultBig">0</div>
+        <div class="result-of" id="resultOf">/ 10</div>
+      </div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div class="result-sub" id="resultSub"></div>
+      <div class="result-grid">
+        <div class="result-stat">
+          <div class="rs-num green" id="rsCorrect">0</div>
+          <div class="rs-label">Correct</div>
+        </div>
+        <div class="result-stat">
+          <div class="rs-num red" id="rsWrong">0</div>
+          <div class="rs-label">Wrong</div>
+        </div>
+        <div class="result-stat">
+          <div class="rs-num" style="color:var(--accent)" id="rsAccuracy">0%</div>
+          <div class="rs-label">Accuracy</div>
+        </div>
+        <div class="result-stat">
+          <div class="rs-num" style="color:var(--gold)" id="rsXP">+0</div>
+          <div class="rs-label">XP Earned</div>
+        </div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-primary" onclick="startQuiz()">Play Again</button>
+        <button class="btn-secondary" onclick="showTab('revision')">Revision</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVISION SCREEN -->
+<div class="screen" id="screen-revision">
+  <div class="revision-header">
+    <div class="revision-title">📌 Revision List</div>
+    <div class="revision-sub">Words you found difficult</div>
+  </div>
+  <div id="revisionContent"></div>
+</div>
+
+<!-- PROGRESS SCREEN -->
+<div class="screen" id="screen-progress">
+  <div class="greeting-main" style="margin-bottom:20px;font-family:'Syne',sans-serif;font-weight:800;font-size:22px;">📊 Your Progress</div>
+
+  <div class="level-card" style="margin-bottom:20px">
+    <div class="level-top">
+      <div class="level-name" id="progLevelName">🌱 Beginner</div>
+      <div class="level-xp" id="progLevelXP">0 / 100 XP</div>
+    </div>
+    <div class="level-bar"><div class="level-fill" id="progLevelFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="stats-row" style="margin-bottom:20px">
+    <div class="stat-card">
+      <div class="stat-num blue" id="prog-total-q">0</div>
+      <div class="stat-lbl">Quizzes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num gold" id="prog-best">0%</div>
+      <div class="stat-lbl">Best Score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num green" id="prog-acc">0%</div>
+      <div class="stat-lbl">Avg Accuracy</div>
+    </div>
+  </div>
+
+  <div class="section-header"><div class="section-title">Recent Sessions</div></div>
+  <div class="history-list" id="historyList">
+    <div style="text-align:center;padding:32px;color:var(--muted);font-size:14px">No sessions yet. Start a quiz! 🎯</div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <div class="tab-item active" id="tab-home" onclick="showTab('home')">
+    <span class="tab-icon">🏠</span>
+    <span class="tab-label">Home</span>
+  </div>
+  <div class="tab-item" id="tab-flashcard" onclick="showTab('flashcard')">
+    <span class="tab-icon">🃏</span>
+    <span class="tab-label">Cards</span>
+  </div>
+  <div class="tab-item" id="tab-quiz" onclick="showTab('quiz')">
+    <span class="tab-icon">⚡</span>
+    <span class="tab-label">Quiz</span>
+  </div>
+  <div class="tab-item" id="tab-revision" onclick="showTab('revision')">
+    <span class="tab-icon">📌</span>
+    <span class="tab-label">Revise</span>
+  </div>
+  <div class="tab-item" id="tab-progress" onclick="showTab('progress')">
+    <span class="tab-icon">📊</span>
+    <span class="tab-label">Progress</span>
+  </div>
+</div>
+
+<script>
+// ===== WORD DATABASE =====
+const WORDS = [
+  { word:"Loquacious", meaning:"Talkative, fond of talking", example:"The loquacious student answered every question.", trick:"Loqu = to speak. Bahut bolne wala!" },
+  { word:"Frugal", meaning:"Careful with money, not wasteful", example:"A frugal lifestyle helped him save more.", trick:"Sensible spender — kanjoos nahi, waste nahi." },
+  { word:"Gregarious", meaning:"Sociable, fond of company", example:"She was a gregarious person who loved parties.", trick:"Greg = group/flock. Group mein rehna pasand." },
+  { word:"Mendacious", meaning:"Lying, dishonest, untruthful", example:"The mendacious witness confused the jury.", trick:"Mend a story = story banane wala = liar!" },
+  { word:"Placid", meaning:"Calm, peaceful, undisturbed", example:"The placid lake reflected the mountains.", trick:"Plac = to please/calm. Placate yaad kar!" },
+  { word:"Exacerbate", meaning:"To make a situation worse", example:"His rude reply exacerbated the conflict.", trick:"Acerb = bitter. Aur zyada worse banana." },
+  { word:"Venerate", meaning:"To respect and admire deeply", example:"We venerate our freedom fighters.", trick:"Vener = Venus (goddess). Deep respect." },
+  { word:"Ameliorate", meaning:"To improve or make better", example:"New policies ameliorated the poverty situation.", trick:"Melio = better (Latin). Cheez ko better banana." },
+  { word:"Taciturn", meaning:"Reserved, saying very little", example:"The taciturn detective rarely spoke.", trick:"Tacit = silent. Loquacious ka exact opposite!" },
+  { word:"Impecunious", meaning:"Having no money, poor", example:"The impecunious student relied on scholarships.", trick:"Pecun = money. Im = not. No money wala!" },
+  { word:"Ostentatious", meaning:"Showy, trying to impress others", example:"His ostentatious car attracted attention.", trick:"Ostent = to show off. Dikhawa karne wala!" },
+  { word:"Capitulate", meaning:"To surrender or give up", example:"The enemy capitulated after three days.", trick:"Haar maan lena. Officially surrender karna." },
+  { word:"Enigmatic", meaning:"Mysterious and puzzling", example:"The Mona Lisa's smile is enigmatic.", trick:"Enigma = mystery. Jiska matlab na samjhe!" },
+  { word:"Magnanimous", meaning:"Generous and forgiving", example:"The magnanimous king pardoned his enemies.", trick:"Magna = great + Anim = soul. Bada dil wala!" },
+  { word:"Spurious", meaning:"False or fake, not genuine", example:"The court rejected the spurious documents.", trick:"Common in SSC — spurious claims, fake docs!" },
+  { word:"Lethargic", meaning:"Sluggish and lacking energy", example:"Hot weather made everyone lethargic.", trick:"Neend ke baad wali feeling = lethargic!" },
+  { word:"Exonerate", meaning:"To officially clear someone of blame", example:"New evidence exonerated the accused.", trick:"Ex = out + Oner = burden. Blame se bahar." },
+  { word:"Parsimonious", meaning:"Extremely stingy with money", example:"The parsimonious landlord refused all repairs.", trick:"Frugal se bhi zyada extreme — ekdum kanjoos!" },
+  { word:"Perfidious", meaning:"Treacherous and disloyal", example:"The perfidious spy betrayed his country.", trick:"Perfidy = betrayal. Peeth mein chura ghonpna!" },
+  { word:"Ebullient", meaning:"Cheerful and full of energy", example:"Her ebullient personality lit up the room.", trick:"Ebull = to bubble. Energy se bubble karna!" },
+  { word:"Obsequious", meaning:"Excessively flattering, sycophantic", example:"The obsequious assistant agreed with everything.", trick:"Office ka chamcha = obsequious!" },
+  { word:"Vacillate", meaning:"To waver or be indecisive", example:"He vacillated between two job offers for weeks.", trick:"Itne din sochna = vacillating!" },
+  { word:"Ephemeral", meaning:"Lasting for a very short time", example:"Fame can be ephemeral in the social media age.", trick:"Ephemer = mayfly — ek din jeeta hai!" },
+  { word:"Garrulous", meaning:"Excessively talkative, chatty", example:"The garrulous barber talked non-stop.", trick:"Garr garr garr — bak bak karne wala!" },
+  { word:"Imperious", meaning:"Domineering and arrogant", example:"His imperious manner annoyed his colleagues.", trick:"Imperi = Emperor. Hukum karne wala!" },
+  { word:"Truculent", meaning:"Eager to argue or fight, aggressive", example:"The truculent customer argued with staff.", trick:"Truculent = Trouble dhundne wala. Ladaaku!" },
+  { word:"Laconic", meaning:"Using very few words, brief", example:"His laconic reply was just 'Fine.'", trick:"Laconic = Less words. Taciturn ka synonym!" },
+  { word:"Cogent", meaning:"Clear, logical and convincing", example:"She presented a cogent argument.", trick:"Cog = gear. Cogent = perfectly fit, convincing!" },
+  { word:"Maverick", meaning:"Independent person who doesn't follow the crowd", example:"He was a maverick who challenged traditions.", trick:"Apni marzi ka malik! Crowd se alag!" },
+  { word:"Soporific", meaning:"Causing sleepiness or boredom", example:"The soporific lecture put students to sleep.", trick:"Sopor = sleep. Neend laane wala!" },
+  { word:"Inveterate", meaning:"Having a deeply established habit", example:"He was an inveterate reader since childhood.", trick:"Veter = old. Veteran jaisi purani aadat!" },
+  { word:"Repudiate", meaning:"To strongly reject or deny", example:"She repudiated all the allegations.", trick:"Bilkul reject kar dena, manna hi nahi!" },
+  { word:"Transient", meaning:"Lasting only for a short time", example:"Pain is transient; memories are permanent.", trick:"Ephemeral ka synonym! Dono = short-lived." },
+  { word:"Audacious", meaning:"Very daring and bold", example:"The audacious mountaineer climbed solo.", trick:"Audac = dare. Bold moves karne wala!" },
+  { word:"Cupidity", meaning:"Greed for money or possessions", example:"Cupidity drove him to commit fraud.", trick:"Cupid se inspired — but paise se ishq!" },
+  { word:"Dilettante", meaning:"Person with superficial knowledge", example:"He was a dilettante who dabbled in many arts.", trick:"Dil se nahi karta — thoda thoda jaanta hai!" },
+  { word:"Intrepid", meaning:"Fearless and adventurous", example:"The intrepid explorer crossed the desert.", trick:"In = not + Trepid = fearful. Audacious synonym!" },
+  { word:"Ostracize", meaning:"To exclude someone from a group", example:"He was ostracized for breaking the rules.", trick:"Ancient Greece — pottery vote = bahar nikalo!" },
+  { word:"Equivocate", meaning:"To use vague language to avoid commitment", example:"The politician equivocated on every question.", trick:"Equi + Voc = dono taraf bolna. Politician!" },
+  { word:"Nefarious", meaning:"Wicked and criminal", example:"The nefarious gang was finally arrested.", trick:"Nefar = wicked (Latin). Movie ka villain!" },
+  { word:"Propitious", meaning:"Giving a good omen, favorable", example:"It was a propitious time to start a business.", trick:"Jab gods khush hote = favorable conditions!" },
+  { word:"Voluble", meaning:"Speaking fluently and at length", example:"The voluble tour guide never stopped talking.", trick:"Vol = to roll. Words roll karte rehna!" },
+  { word:"Ignominious", meaning:"Deserving or causing public disgrace", example:"The team suffered an ignominious defeat.", trick:"Ignominy = dishonor. Public mein sharmindagi!" },
+  { word:"Sycophant", meaning:"Person who flatters others for personal gain", example:"The minister was surrounded by sycophants.", trick:"Sycophant = Chamcha! Sabse easy word!" },
+  { word:"Penurious", meaning:"Extremely poor or stingy", example:"A penurious life taught him the value of money.", trick:"Penury = extreme poverty." },
+  { word:"Parsimony", meaning:"Extreme stinginess with money", example:"His parsimony meant he rarely bought anything.", trick:"Parsimony = noun. Parsimonious = adjective!" },
+  { word:"Recalcitrant", meaning:"Stubbornly resistant to authority", example:"The recalcitrant student refused to follow rules.", trick:"Re + calcitrant = kick back karna. Ziddi!" },
+  { word:"Perspicacious", meaning:"Having a ready insight, shrewd", example:"A perspicacious investor spotted the trend early.", trick:"Perspic = to see clearly. Sharp mind!" },
+  { word:"Diffident", meaning:"Modest, lacking self-confidence", example:"The diffident speaker hesitated before answering.", trick:"Diff = different from confident. Shy!" },
+  { word:"Tenacious", meaning:"Holding firmly, persistent", example:"Her tenacious attitude helped her succeed.", trick:"Tena = hold. Jo pakde to chode na!" },
+];
+
+// ===== STATE =====
+let state = {
+  xp: 0, streak: 0, lastDate: null,
+  quizHistory: [], missedWords: [],
+  totalCorrect: 0, totalAnswered: 0,
+  learnedWords: new Set()
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('wordshala_state');
+    if (s) {
+      const parsed = JSON.parse(s);
+      state = { ...state, ...parsed };
+      state.learnedWords = new Set(parsed.learnedWords || []);
+      state.missedWords = parsed.missedWords || [];
+    }
+  } catch(e) {}
+  checkStreak();
+}
+
+function saveState() {
+  try {
+    const toSave = { ...state, learnedWords: [...state.learnedWords] };
+    localStorage.setItem('wordshala_state', JSON.stringify(toSave));
+  } catch(e) {}
+}
+
+function checkStreak() {
+  const today = new Date().toDateString();
+  if (!state.lastDate) return;
+  const last = new Date(state.lastDate);
+  const diff = Math.floor((new Date() - last) / 86400000);
+  if (diff > 1) state.streak = 0;
+}
+
+function recordActivity() {
+  const today = new Date().toDateString();
+  if (state.lastDate !== today) {
+    if (state.lastDate) {
+      const diff = Math.floor((new Date() - new Date(state.lastDate)) / 86400000);
+      if (diff === 1) state.streak++;
+      else if (diff > 1) state.streak = 1;
+    } else {
+      state.streak = 1;
+    }
+    state.lastDate = today;
+  }
+  saveState();
+}
+
+// ===== LEVELS =====
+const LEVELS = [
+  { name:'🌱 Beginner', min:0, max:100 },
+  { name:'📖 Learner', min:100, max:250 },
+  { name:'⚡ Intermediate', min:250, max:500 },
+  { name:'🔥 Advanced', min:500, max:800 },
+  { name:'🏆 Expert', min:800, max:1200 },
+  { name:'👑 Master', min:1200, max:Infinity },
+];
+
+function getLevel() {
+  return LEVELS.find((l,i) => state.xp >= l.min && (i === LEVELS.length-1 || state.xp < LEVELS[i+1].min)) || LEVELS[0];
+}
+
+function getLevelProgress() {
+  const l = getLevel();
+  const next = LEVELS.find(lv => lv.min > state.xp);
+  if (!next) return 100;
+  return Math.round(((state.xp - l.min) / (next.min - l.min)) * 100);
+}
+
+// ===== UI HELPERS =====
+function showTab(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'home') refreshHome();
+  if (tab === 'revision') renderRevision();
+  if (tab === 'progress') renderProgress();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+// ===== HOME =====
+function refreshHome() {
+  const lvl = getLevel();
+  const pct = getLevelProgress();
+  const nextLvl = LEVELS.find(l => l.min > state.xp);
+  const xpToNext = nextLvl ? nextLvl.min : state.xp;
+
+  document.getElementById('stat-learned').textContent = state.learnedWords.size;
+  document.getElementById('stat-streak').textContent = state.streak;
+  const acc = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+  document.getElementById('stat-accuracy').textContent = acc + '%';
+  document.getElementById('levelName').textContent = lvl.name;
+  document.getElementById('levelXP').textContent = state.xp + ' / ' + (nextLvl ? nextLvl.min : '∞') + ' XP';
+  document.getElementById('levelFill').style.width = pct + '%';
+  document.getElementById('streakBadge').textContent = '🔥 ' + state.streak + ' day streak';
+}
+
+function loadWOTD() {
+  const idx = Math.floor(Date.now() / 86400000) % WORDS.length;
+  const w = WORDS[idx];
+  document.getElementById('wotdWord').textContent = w.word;
+  document.getElementById('wotdPhonetic').textContent = '';
+  document.getElementById('wotdMeaning').textContent = w.meaning;
+  document.getElementById('wotdExample').textContent = '"' + w.example + '"';
+  document.getElementById('wotdTrick').textContent = w.trick;
+}
+
+// ===== FLASHCARDS =====
+let fcWords = [], fcIndex = 0, fcEasyCount = 0, fcFlipped = false;
+
+function goToFlashcards() { showTab('flashcard'); }
+
+function startFlashcards() {
+  fcWords = shuffle(WORDS);
+  fcIndex = 0; fcEasyCount = 0; fcFlipped = false;
+  document.getElementById('fcStart').style.display = 'none';
+  document.getElementById('fcMain').style.display = 'block';
+  renderFC();
+}
+
+function renderFC() {
+  if (fcIndex >= fcWords.length) {
+    document.getElementById('fcMain').innerHTML = `
+      <div style="text-align:center;padding:40px 20px">
+        <div style="font-size:48px;margin-bottom:16px">🎉</div>
+        <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:8px">All Done!</div>
+        <div style="color:var(--muted2);font-size:14px;margin-bottom:24px">You marked ${fcEasyCount} words as Easy</div>
+        <button class="btn-primary" style="width:100%" onclick="startFlashcards()">Go Again 🔥</button>
+      </div>`;
+    return;
+  }
+  const w = fcWords[fcIndex];
+  fcFlipped = false;
+  const card = document.getElementById('flashcard');
+  if (card) card.classList.remove('flipped');
+  document.getElementById('fcWord').textContent = w.word;
+  document.getElementById('fcCat').textContent = 'Synonym/Meaning';
+  document.getElementById('fcMeaning').textContent = w.meaning;
+  document.getElementById('fcTrick').textContent = '💡 ' + w.trick;
+  document.getElementById('fcNum').textContent = (fcIndex+1) + '/' + fcWords.length;
+  document.getElementById('fcProgFill').style.width = ((fcIndex / fcWords.length) * 100) + '%';
+  document.getElementById('fcEasyCount').textContent = '✓ ' + fcEasyCount;
+  recordActivity();
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', fcFlipped);
+}
+
+function fcAction(type) {
+  const w = fcWords[fcIndex];
+  if (type === 'easy') {
+    fcEasyCount++;
+    state.learnedWords.add(w.word);
+    state.xp += 3;
+    // Remove from missed if it was there
+    state.missedWords = state.missedWords.filter(m => m.word !== w.word);
+    saveState();
+  } else if (type === 'hard') {
+    if (!state.missedWords.find(m => m.word === w.word)) {
+      state.missedWords.push(w);
+      saveState();
+    }
+  }
+  fcIndex++;
+  renderFC();
+}
+
+// ===== QUIZ =====
+let quizWords = [], quizIndex = 0, quizScore = 0, quizWrong = 0, quizLen = 10, quizAnswered = false, quizMissed = [];
+
+function selectQLen(n) {
+  quizLen = n;
+  [10,20,50].forEach(l => document.getElementById('qopt'+l).classList.remove('selected'));
+  document.getElementById('qopt'+n).classList.add('selected');
+}
+
+function goToQuiz() { showTab('quiz'); }
+
+function startQuiz() {
+  quizWords = shuffle(WORDS).slice(0, Math.min(quizLen, WORDS.length));
+  quizIndex = 0; quizScore = 0; quizWrong = 0; quizAnswered = false; quizMissed = [];
+  document.getElementById('quizStart').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizMain').style.display = 'block';
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  if (quizIndex >= quizWords.length) { showQuizResult(); return; }
+  quizAnswered = false;
+  const q = quizWords[quizIndex];
+  document.getElementById('quizQNum').textContent = 'Q ' + (quizIndex+1) + ' of ' + quizWords.length;
+  document.getElementById('quizScoreBadge').textContent = 'Score: ' + quizScore;
+  document.getElementById('quizProgFill').style.width = ((quizIndex / quizWords.length) * 100) + '%';
+  document.getElementById('quizWord').textContent = q.word;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('nextQBtn').className = 'next-q-btn';
+
+  // Build random options
+  const wrongPool = WORDS.filter(w => w.word !== q.word);
+  const wrongs = shuffle(wrongPool).slice(0, 3).map(w => w.meaning);
+  const options = shuffle([q.meaning, ...wrongs]);
+  const labels = ['A','B','C','D'];
+  const list = document.getElementById('optsList');
+  list.innerHTML = '';
+  options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-letter">${labels[i]}</span><span class="opt-text">${opt}</span>`;
+    btn.onclick = () => selectAnswer(btn, opt, q);
+    list.appendChild(btn);
+  });
+  recordActivity();
+}
+
+function selectAnswer(btn, selected, q) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const correct = selected === q.meaning;
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = true;
+    if (b.querySelector('.opt-text').textContent === q.meaning) {
+      b.classList.add(correct && b === btn ? 'correct' : 'reveal');
+    }
+  });
+  if (correct) {
+    btn.classList.add('correct');
+    quizScore++;
+    state.totalCorrect++;
+    state.xp += 5;
+  } else {
+    btn.classList.add('wrong');
+    quizWrong++;
+    quizMissed.push(q);
+    if (!state.missedWords.find(m => m.word === q.word)) state.missedWords.push(q);
+  }
+  state.totalAnswered++;
+  const fb = document.getElementById('quizFeedback');
+  fb.className = 'quiz-feedback show ' + (correct ? 'correct-fb' : 'wrong-fb');
+  document.getElementById('qfTitle').textContent = correct ? '✅ Sahi Jawab!' : '❌ Galat!';
+  document.getElementById('qfBody').textContent = correct ? q.word + ' = ' + q.meaning : 'Sahi: ' + q.meaning;
+  document.getElementById('qfTrick').textContent = '💡 ' + q.trick;
+  document.getElementById('nextQBtn').className = 'next-q-btn show';
+  saveState();
+}
+
+function nextQuizQ() { quizIndex++; renderQuizQ(); }
+
+function showQuizResult() {
+  document.getElementById('quizMain').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  const pct = Math.round((quizScore / quizWords.length) * 100);
+  const xpEarned = quizScore * 5;
+  document.getElementById('resultRing').style.setProperty('--pct', pct);
+  document.getElementById('resultBig').textContent = quizScore;
+  document.getElementById('resultOf').textContent = '/ ' + quizWords.length;
+  document.getElementById('rsCorrect').textContent = quizScore;
+  document.getElementById('rsWrong').textContent = quizWrong;
+  document.getElementById('rsAccuracy').textContent = pct + '%';
+  document.getElementById('rsXP').textContent = '+' + xpEarned;
+
+  let msg, sub;
+  if (pct >= 90) { msg = "🔥 Zabardast!"; sub = "SSC CGL ready hai tera vocab!"; }
+  else if (pct >= 70) { msg = "💪 Accha Hai!"; sub = "Solid performance — keep it up!"; }
+  else if (pct >= 50) { msg = "⚡ Theek Hai!"; sub = "Revision list dekh aur practice karte reh!"; }
+  else { msg = "📚 Aur Practice Karo!"; sub = "Tukke nahi chalenge SSC mein 😂 Revise kar!"; }
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('resultSub').textContent = sub;
+
+  // Save to history
+  state.quizHistory.unshift({
+    date: new Date().toLocaleDateString('en-IN', {day:'numeric',month:'short'}),
+    score: quizScore, total: quizWords.length, pct, xp: xpEarned, mode: 'Quiz'
+  });
+  if (state.quizHistory.length > 20) state.quizHistory = state.quizHistory.slice(0, 20);
+  saveState();
+  refreshHome();
+}
+
+// ===== REVISION =====
+function renderRevision() {
+  const el = document.getElementById('revisionContent');
+  if (!state.missedWords || state.missedWords.length === 0) {
+    el.innerHTML = `<div class="revision-empty"><span class="big-emoji">🎉</span>Koi missed word nahi hai!<br><span style="font-size:13px;color:var(--muted)">Quiz do aur hard words yahan aayenge.</span></div>`;
+    return;
+  }
+  el.innerHTML = `<button class="clear-all-btn" onclick="clearAllRevision()">🗑 Clear All</button>` +
+    state.missedWords.map((w,i) => `
+      <div class="rev-word-card">
+        <div>
+          <div class="rev-word">${w.word}</div>
+          <div class="rev-meaning">${w.meaning}</div>
+          <div class="rev-trick-small">💡 ${w.trick}</div>
+        </div>
+        <button class="rev-clear-btn" onclick="removeRevWord(${i})">✓ Done</button>
+      </div>`).join('');
+}
+
+function removeRevWord(i) {
+  state.missedWords.splice(i, 1);
+  state.xp += 2;
+  saveState();
+  renderRevision();
+}
+
+function clearAllRevision() {
+  state.missedWords = [];
+  saveState();
+  renderRevision();
+}
+
+// ===== PROGRESS =====
+function renderProgress() {
+  const lvl = getLevel();
+  const pct = getLevelProgress();
+  const nextLvl = LEVELS.find(l => l.min > state.xp);
+  document.getElementById('progLevelName').textContent = lvl.name;
+  document.getElementById('progLevelXP').textContent = state.xp + ' / ' + (nextLvl ? nextLvl.min : '∞') + ' XP';
+  document.getElementById('progLevelFill').style.width = pct + '%';
+  document.getElementById('prog-total-q').textContent = state.quizHistory.length;
+
+  const best = state.quizHistory.length > 0 ? Math.max(...state.quizHistory.map(h => h.pct)) : 0;
+  document.getElementById('prog-best').textContent = best + '%';
+  const avgAcc = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+  document.getElementById('prog-acc').textContent = avgAcc + '%';
+
+  const hist = document.getElementById('historyList');
+  if (state.quizHistory.length === 0) {
+    hist.innerHTML = `<div style="text-align:center;padding:32px;color:var(--muted);font-size:14px">No sessions yet. Start a quiz! 🎯</div>`;
+  } else {
+    hist.innerHTML = state.quizHistory.slice(0,10).map(h => `
+      <div class="history-item">
+        <div>
+          <div class="hi-date">${h.date}</div>
+          <div class="hi-mode">${h.mode} • ${h.total} questions</div>
+        </div>
+        <div class="hi-score">${h.score}/${h.total}</div>
+      </div>`).join('');
+  }
+}
+
+// ===== INIT =====
+loadState();
+loadWOTD();
+refreshHome();
+
+// ===== PWA SERVICE WORKER =====
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('WordShala SW registered'))
+      .catch(e => console.log('SW error:', e));
+  });
+}
+
+// Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install banner after 3 seconds
+  setTimeout(() => {
+    if (deferredPrompt) showInstallBanner();
+  }, 3000);
+});
+
+function showInstallBanner() {
+  const banner = document.createElement('div');
+  banner.id = 'installBanner';
+  banner.style.cssText = `
+    position:fixed; bottom:80px; left:16px; right:16px; z-index:200;
+    background:#1e3a5f; border:1px solid #3b82f6; border-radius:14px;
+    padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+    animation:slideUp 0.3s ease; box-shadow:0 8px 32px rgba(0,0,0,0.4);
+  `;
+  banner.innerHTML = `
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:2px">📲 Install WordShala</div>
+      <div style="font-size:12px;color:#94a3b8">App ki tarah use karo — offline bhi!</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button onclick="document.getElementById('installBanner').remove()" style="background:transparent;border:1px solid #3b82f6;border-radius:8px;padding:7px 10px;color:#94a3b8;cursor:pointer;font-size:13px">Later</button>
+      <button onclick="installApp()" style="background:#3b82f6;border:none;border-radius:8px;padding:7px 14px;color:#fff;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:13px">Install</button>
+    </div>`;
+  document.body.appendChild(banner);
+}
+
+async function installApp() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  const banner = document.getElementById('installBanner');
+  if (banner) banner.remove();
+}
+</script>
+</body>
+</html>
